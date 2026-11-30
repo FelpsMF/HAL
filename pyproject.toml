@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 88                  # Tamanho máximo da linha
+target-version = "py311"          # Versão mínima do Python
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]   # Erros, imports, modernização e bugs prováveis
+
+[tool.mypy]
+python_version = "3.11"           # Versão do Python checada
+strict = true                     # Exige tipos em tudo
+files = ["app.py", "core"]        # O que o mypy verifica
+
+[tool.pytest.ini_options]
+pythonpath = ["."]                # Deixa os testes importarem a raiz
+testpaths = ["tests"]             # Pasta onde ficam os testes

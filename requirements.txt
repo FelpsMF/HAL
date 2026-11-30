@@ -1,0 +1,8 @@
+streamlit        
+pydantic         
+python-dotenv    
+PyYAML           
+ruff             
+mypy             
+pytest           
+types-PyYAML     
