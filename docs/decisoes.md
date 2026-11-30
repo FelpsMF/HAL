@@ -1,0 +1,6 @@
+- Interface: Streamlit.
+- Provedor de IA: Gemini via Google AI Studio (outros descartados por ora).
+- Validação do JSON da IA: Pydantic.
+- Dados: YAML em data/frameworks.yaml (poucos dados, fáceis de editar).
+- Qualidade: Ruff (lint e formato), mypy (tipos), pytest (testes).
+- Lógica isolada em core/, independente da interface.
