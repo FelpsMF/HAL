@@ -1,5 +1,5 @@
 .venv/            
-.env              # Chave de API
+.env       
 __pycache__/      
 .ruff_cache/      
 .mypy_cache/      
