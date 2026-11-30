@@ -1,0 +1,40 @@
+frameworks:
+  - id: RTF                                    
+    nome: RTF
+    campos: [Role, Task, Format]               
+    quando_usar: Pedidos curtos e diretos que precisam só de papel, tarefa e formato de saída.
+
+  - id: RACE
+    nome: RACE
+    campos: [Role, Action, Context, Expectation]
+    quando_usar: Tarefas em que o contexto e o resultado esperado pesam mais que o formato.
+
+  - id: CO-STAR
+    nome: CO-STAR
+    campos: [Context, Objective, Style, Tone, Audience, Response]
+    quando_usar: Textos e comunicação em que estilo, tom e público importam muito.
+
+  - id: PCRT
+    nome: PCRT
+    campos: [Persona, Context, Task, Format]
+    quando_usar: Quando uma persona bem definida muda a qualidade da resposta.
+
+  - id: CRISPE
+    nome: CRISPE
+    campos: [Capacity and Role, Insight, Statement, Personality, Experiment]
+    quando_usar: Tarefas criativas ou abertas, que se beneficiam de personalidade e variações.
+
+  - id: RISEN
+    nome: RISEN
+    campos: [Role, Instructions, Steps, End goal, Narrowing]
+    quando_usar: Tarefas com etapas claras, em que restrições e objetivo final precisam ficar explícitos.
+
+  - id: TAG
+    nome: TAG
+    campos: [Task, Action, Goal]
+    quando_usar: Pedidos simples e objetivos, em que basta definir tarefa, ação e meta.
+
+  - id: BAB
+    nome: BAB
+    campos: [Before, After, Bridge]
+    quando_usar: Problemas com situação atual e situação desejada, em que a resposta é o caminho entre as duas.
