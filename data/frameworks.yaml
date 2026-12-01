@@ -1,40 +1,80 @@
 frameworks:
-  - id: RTF                                    
+  - id: RTF
     nome: RTF
-    campos: [Role, Task, Format]               
-    quando_usar: Pedidos curtos e diretos que precisam só de papel, tarefa e formato de saída.
+    campos: [Role, Task, Format]
+    quando_usar: Pedidos curtos e diretos, em que basta definir o papel, a tarefa e o formato da resposta.
+    exemplos:
+      - Tarefas rápidas do dia a dia
+      - Produção em lote (descrições de produto, posts, assuntos de e-mail)
+      - Análises comparativas apresentadas em tabela
+      - Extração de dados com formato de saída rígido
 
   - id: RACE
     nome: RACE
     campos: [Role, Action, Context, Expectation]
-    quando_usar: Tarefas em que o contexto e o resultado esperado pesam mais que o formato.
+    quando_usar: Tarefas em que o contexto e o resultado esperado pesam mais que o formato da saída.
+    exemplos:
+      - Redação e análise empresarial
+      - Tarefas gerais de marketing
+      - Gestão ágil (user stories, planejamento de sprint, triagem de bugs)
+      - Relatórios com resultado esperado bem definido
 
   - id: CO-STAR
     nome: CO-STAR
     campos: [Context, Objective, Style, Tone, Audience, Response]
-    quando_usar: Textos e comunicação em que estilo, tom e público importam muito.
+    quando_usar: Textos e comunicação em que estilo, tom e público-alvo definem a qualidade do resultado.
+    exemplos:
+      - Comunicados de imprensa e relações públicas
+      - Posts de redes sociais e textos de marca
+      - Respostas de atendimento ao cliente
+      - Aulas e conteúdo educacional para um público específico
 
   - id: PCRT
     nome: PCRT
     campos: [Persona, Context, Task, Format]
-    quando_usar: Quando uma persona bem definida muda a qualidade da resposta.
+    quando_usar: Quando uma persona bem definida muda a qualidade da resposta e o formato final importa.
+    exemplos:
+      - Tarefas profissionais com especialista (consultor, analista financeiro)
+      - Slogans e textos publicitários curtos
+      - Pautas e atas de reunião
+      - Resumos de documentos e e-mails no trabalho
 
   - id: CRISPE
     nome: CRISPE
     campos: [Capacity and Role, Insight, Statement, Personality, Experiment]
-    quando_usar: Tarefas criativas ou abertas, que se beneficiam de personalidade e variações.
+    quando_usar: Tarefas criativas ou abertas, que se beneficiam de personalidade e de variações do resultado.
+    exemplos:
+      - Ideação criativa com várias alternativas (nomes, campanhas, conceitos)
+      - Planejamento estratégico e desenvolvimento de políticas
+      - Plano de ensino com abordagens diferentes para o mesmo tema
+      - Problemas técnicos com mais de uma solução possível
 
   - id: RISEN
     nome: RISEN
     campos: [Role, Instructions, Steps, End goal, Narrowing]
-    quando_usar: Tarefas com etapas claras, em que restrições e objetivo final precisam ficar explícitos.
+    quando_usar: Tarefas com etapas claras, em que passos, restrições e objetivo final precisam ficar explícitos.
+    exemplos:
+      - Análises em várias etapas
+      - Procedimentos técnicos e tarefas orientadas a processo
+      - Projetos de pesquisa
+      - Fluxos de trabalho corporativos sequenciais
 
   - id: TAG
     nome: TAG
     campos: [Task, Action, Goal]
-    quando_usar: Pedidos simples e objetivos, em que basta definir tarefa, ação e meta.
+    quando_usar: Pedidos simples e objetivos, sem papel nem formato específicos, só tarefa, ação e meta.
+    exemplos:
+      - Saídas únicas e rápidas (linhas de assunto, títulos)
+      - Diagnóstico de um problema pontual em campanha
+      - Definição de metas
+      - Instruções curtas e orientadas a resultado
 
   - id: BAB
     nome: BAB
     campos: [Before, After, Bridge]
     quando_usar: Problemas com situação atual e situação desejada, em que a resposta é o caminho entre as duas.
+    exemplos:
+      - Textos persuasivos de venda e storytelling
+      - Desenvolvimento pessoal e mudança de hábitos
+      - Definição de metas com ponto de partida e ponto de chegada
+      - Resolução de problemas com situação atual e resultado desejado
