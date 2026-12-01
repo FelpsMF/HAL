@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, TypeAdapter
 
 CAMINHO_YAML = Path(__file__).resolve().parents[1] / "data" / "frameworks.yaml"
 
@@ -23,4 +23,4 @@ def carregar_frameworks() -> tuple[Framework, ...]:
     
     dados = yaml.safe_load(CAMINHO_YAML.read_text(encoding="utf-8"))
     
-    return tuple(Framework.model_validate(item) for item in dados["frameworks"])
+    return TypeAdapter(tuple[Framework, ...]).validate_python(dados["frameworks"])
