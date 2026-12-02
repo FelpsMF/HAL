@@ -5,4 +5,5 @@ PyYAML
 ruff             
 mypy             
 pytest           
-types-PyYAML     
+types-PyYAML  
+google-genai   
