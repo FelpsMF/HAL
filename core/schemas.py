@@ -1,8 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, TypeAdapter
+from pydantic import BaseModel, ConfigDict, TypeAdapter, model_validator
 
 CAMINHO_YAML = Path(__file__).resolve().parents[1] / "data" / "frameworks.yaml"
 
@@ -16,6 +17,49 @@ class Framework(BaseModel):
     campos: tuple[str, ...]
     quando_usar: str
     exemplos: tuple[str, ...]
+
+
+class Pergunta(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    id: str
+    texto: str
+    obrigatoria: bool
+
+
+class SaidaPrompt(BaseModel):
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    area: str
+    objetivo: str
+    framework: str
+    perguntas: list[str]
+
+
+class Esclarecimento(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    mensagem: str
+
+
+class RespostaFase1(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    tipo: Literal["analise", "esclarecimento"]
+    analise: SaidaPrompt | None = None
+    esclarecimento: Esclarecimento | None = None
+
+
+    @model_validator(mode="after")
+    def validar_resposta(self) -> "RespostaFase1":
+        if (self.analise is not None) == (self.esclarecimento is not None):
+            raise ValueError("Informe exatamente um dos campos de resposta.")
+
+        if (self.tipo == "analise") != (self.analise is not None):
+            raise ValueError("Tipo de resposta incompatível com os campos.")
+
+        return self
 
 
 @lru_cache
