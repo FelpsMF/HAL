@@ -9,7 +9,6 @@ CAMINHO_YAML = Path(__file__).resolve().parents[1] / "data" / "frameworks.yaml"
 
 
 class Framework(BaseModel):
-    
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     id: str
@@ -28,7 +27,6 @@ class Pergunta(BaseModel):
 
 
 class SaidaPrompt(BaseModel):
-
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     area: str
@@ -50,7 +48,6 @@ class RespostaFase1(BaseModel):
     analise: SaidaPrompt | None = None
     esclarecimento: Esclarecimento | None = None
 
-
     @model_validator(mode="after")
     def validar_resposta(self) -> "RespostaFase1":
         if (self.analise is not None) == (self.esclarecimento is not None):
@@ -62,9 +59,25 @@ class RespostaFase1(BaseModel):
         return self
 
 
+class RespostaFase2(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    tipo: Literal["prompt", "esclarecimento"]
+    prompt: str | None = None
+    esclarecimento: Esclarecimento | None = None
+
+    @model_validator(mode="after")
+    def validar_resposta(self) -> "RespostaFase2":
+        if (self.prompt is not None) == (self.esclarecimento is not None):
+            raise ValueError("Informe exatamente um dos campos de resposta.")
+        if (self.tipo == "prompt") != (self.prompt is not None):
+            raise ValueError("Tipo de resposta incompatível com os campos.")
+        return self
+
+
 @lru_cache
 def carregar_frameworks() -> tuple[Framework, ...]:
-    
+
     dados = yaml.safe_load(CAMINHO_YAML.read_text(encoding="utf-8"))
-    
+
     return TypeAdapter(tuple[Framework, ...]).validate_python(dados["frameworks"])
