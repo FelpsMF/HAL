@@ -14,3 +14,27 @@
 - Campos desconhecidos no YAML geram erro (extra="forbid").
 - Teste que carrega o YAML e confirma 8 frameworks.
 - Decisão sobre LiteLLM e instructor registrada em docs/decisoes.md.
+
+## Iteração 3 - Back end
+
+### Adicionado
+- core/llm.py: conexão com o Gemini (google-genai), retry do SDK
+  para erros de rede e limite, e retry próprio para JSON inválido.
+- core/schemas.py: modelos Pergunta, SaidaPrompt, Esclarecimento,
+  RespostaFase1 e RespostaFase2.
+- core/prompts.py: prompts de sistema das Fases 1 e 2.
+- core/refinador.py: funções analisar (Fase 1) e refinar (Fase 2).
+
+### Alterado
+- RespostaFase1 ganhou o tipo "orientacao" e o campo orientacao.
+- Fase 1 passou a separar dúvidas sobre a ferramenta, pedidos de
+  criação e assuntos fora do escopo.
+- Fase 2 passou a marcar com "(sugestão)" o que a IA acrescenta.
+
+### Corrigido
+- SaidaPrompt.perguntas: de list[str] para list[Pergunta].
+- Fase 1 recusava perguntas sobre a própria ferramenta.
+
+### Validação
+- Testes manuais no Python interativo, com a API real.
+- JSON inválido não ocorreu, então o instructor não foi reavaliado.
