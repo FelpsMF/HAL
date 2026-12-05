@@ -32,7 +32,7 @@ class SaidaPrompt(BaseModel):
     area: str
     objetivo: str
     framework: str
-    perguntas: list[str]
+    perguntas: list[Pergunta]
 
 
 class Esclarecimento(BaseModel):
@@ -44,18 +44,18 @@ class Esclarecimento(BaseModel):
 class RespostaFase1(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    tipo: Literal["analise", "esclarecimento"]
+    tipo: Literal["analise", "esclarecimento", "orientacao"]
     analise: SaidaPrompt | None = None
     esclarecimento: Esclarecimento | None = None
+    orientacao: str | None = None
 
     @model_validator(mode="after")
     def validar_resposta(self) -> "RespostaFase1":
-        if (self.analise is not None) == (self.esclarecimento is not None):
-            raise ValueError("Informe exatamente um dos campos de resposta.")
-
-        if (self.tipo == "analise") != (self.analise is not None):
-            raise ValueError("Tipo de resposta incompatível com os campos.")
-
+        
+        campos = ("analise", "esclarecimento", "orientacao")
+        preenchidos = [c for c in campos if getattr(self, c) is not None]
+        if preenchidos != [self.tipo]:
+            raise ValueError("Preencha somente o campo correspondente ao tipo.")
         return self
 
 
