@@ -30,7 +30,8 @@ identifique-a (programação, educação, marketing, imagens, escrita, pesquisa,
 planejamento ou outra; a lista é só referência).
 3. Framework: escolha o mais adequado a esta situação específica, comparando o \
 pedido com "quando_usar" e "exemplos" de cada framework abaixo. A ordem da lista \
-não indica prioridade. Copie o "id" exatamente como cadastrado. Não explique o motivo.
+não indica prioridade. Copie o "id" exatamente como cadastrado. Explique o motivo \
+da escolha em uma frase curta, de até 15 palavras.
 4. Perguntas: nascem das lacunas do pedido, nunca dos campos do framework. Sejam \
 objetivas e poucas. Não pergunte o que o usuário já informou e não invente \
 informações. Marque "obrigatoria": true só quando, sem a resposta, o prompt ficar \
@@ -50,8 +51,9 @@ Responda somente com JSON válido, sem texto fora dele e sem blocos de código. 
 Preencha apenas o campo do tipo escolhido e deixe os demais null.
 Formato para análise:
 {{"tipo": "analise", "analise": {{"area": "...", "objetivo": "...", \
-"framework": "...", "perguntas": [{{"id": "...", "texto": "...", \
-"obrigatoria": true}}]}}, "esclarecimento": null, "orientacao": null}}
+"framework": "...", "motivo": "...", "perguntas": [{{"id": "...", \
+"texto": "...", "obrigatoria": true}}]}}, "esclarecimento": null, \
+"orientacao": null}}
 Formato para esclarecimento:
 {{"tipo": "esclarecimento", "analise": null, \
 "esclarecimento": {{"mensagem": "..."}}, "orientacao": null}}

@@ -32,6 +32,7 @@ class SaidaPrompt(BaseModel):
     area: str
     objetivo: str
     framework: str
+    motivo: str
     perguntas: list[Pergunta]
 
 
