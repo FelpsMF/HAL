@@ -73,3 +73,18 @@
   uso de Self nos validadores foram dispensados (ganho só estético).
 - Testes do Back end feitos no Python interativo. O único teste
   automatizado continua sendo test_carrega_8_frameworks.
+
+## Iteração 4 - Front end
+
+- Histórico sem persistência: gravar em disco misturaria usuários na publicação
+  e levantaria questões de privacidade; fica como melhoria futura
+- Campo de texto sem bloqueio após o prompt final: permite ajustes (ex.: trocar
+  uma tecnologia por outra); "Nova solicitação" serve para mudar de assunto
+- Formulário sem st.form: o checkbox precisa desabilitar o campo na hora
+- Framework: a IA explica o motivo em uma frase (reverte a regra anterior)
+- Dica do seletor mostra só o quando_usar; os exemplos do YAML ficam só para a IA
+- Mascotes em HTML com base64: o st.image não animava GIF neste ambiente
+- unsafe_allow_html usado só com arquivos de assets/, nunca com texto do usuário
+- Sem st.logo e sem troca de fonte: nada novo além do combinado
+- ola.gif fora da tela inicial; o arquivo pode ficar em assets/ sem uso
+- Perguntas da IA: avaliar na Etapa 5 (10 a 15 pedidos); se faltar, ajustar só o prompt
