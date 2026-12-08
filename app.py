@@ -1,3 +1,4 @@
+import base64
 import random
 from collections.abc import Callable
 from pathlib import Path
@@ -54,6 +55,7 @@ def _reabrir(indice: int) -> None:
 def _barra_lateral() -> None:
     
     with st.sidebar:
+        st.header("HAL")
         st.button("Nova solicitação", on_click=_zerar)
         for i, conversa in enumerate(st.session_state.conversas):
             st.button(
@@ -65,9 +67,14 @@ def _barra_lateral() -> None:
 
 
 def _mascote(caminho: Path, largura: int) -> None:
-
+    
     if caminho.is_file():
-        st.image(str(caminho), width=largura)
+        dados = base64.b64encode(caminho.read_bytes()).decode()
+        tipo = caminho.suffix.lstrip(".gif")
+        st.markdown(
+            f'<img src="data:image/{tipo};base64,{dados}" width="{largura}">',
+            unsafe_allow_html=True,
+        )
 
 def _avatar(papel: str) -> str | None:
     
@@ -81,11 +88,11 @@ def _executar(funcao: Callable[..., T], *args: object) -> T | None:
     gifs = list((ASSETS / "spinner").glob("*.gif"))
     if gifs:
         with espaco.container():
-            st.image(str(random.choice(gifs)), width=80)
+            _mascote(random.choice(gifs), 80)
     try:
         return funcao(*args)
     except ErroLLM as erro:
-        _mascote(ASSETS / "erro.gif", 80)
+        _mascote(ASSETS / "erro.png", 80)
         st.error(str(erro))
         return None
     finally:
@@ -95,7 +102,7 @@ def _prompt_final(texto: str) -> None:
     
     mascote, corpo = st.columns([1, 8])
     with mascote:
-        _mascote(ASSETS / "chat.gif", 60)
+        _mascote(ASSETS / "chat.png", 60)
     with corpo:
         st.code(texto, language=None, wrap_lines=True)
 
@@ -175,7 +182,7 @@ def _enviar(analise: SaidaPrompt, id_framework: str, linhas: list[str | None]) -
 
 def _formulario(analise: SaidaPrompt) -> None:
     
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=_avatar("assistant")):
         st.write(f"**Área:** {analise.area}")
         st.write(f"**Objetivo:** {analise.objetivo}")
         id_framework = _seletor(analise)
@@ -214,16 +221,14 @@ def _entrada(texto: str) -> None:
 
 def main() -> None:
     
-    st.set_page_config(page_title="HAL", layout="centered")
+    st.set_page_config(page_title="HAL", page_icon=_avatar("page_icon"),
+    layout="centered")
     if "conversas" not in st.session_state:
         st.session_state.conversas = []
         _abrir(_nova())
     historico = st.session_state.historico
     if not historico:
-        st.title("HAL")
-        _, centro, _ = st.columns(3)
-        with centro:
-            _mascote(ASSETS / "ola.gif", 250)
+        st.title("Olá! O que vamos refinar hoje?")
     _historico()
     if st.session_state.analise:
         _formulario(st.session_state.analise)
