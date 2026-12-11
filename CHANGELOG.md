@@ -57,3 +57,29 @@
 - Mascotes (chat, erro e spinner) em HTML com base64, para o GIF animar
 - ola.gif não é mais usado na tela inicial
 - Sem st.logo e sem troca de fonte (padrão do Streamlit)
+
+## Iteração 5 - Testes
+
+### Corrigido
+- app.py: a pergunta da IA entra no contexto como "Pergunta da IA: ..."
+  (antes, o esclarecimento da contradição entrava em loop).
+- app.py: após gerar o prompt, o framework é mantido na sessão, então uma
+  nova mensagem vai para a Fase 2 sem novo formulário.
+- app.py: o prompt gerado entra no contexto como "Prompt gerado: ...".
+
+### Ajustado (core/prompts.py)
+- Fase 1: contradição entre critérios gera esclarecimento; a resposta do
+  usuário resolve aquele ponto.
+- Fase 2: "(sugestão)" em todo item que não veio do usuário, por alternativa.
+- Fase 2: cada campo em nova linha e uma etapa por linha.
+- Fase 2: falta de informação vira [INFORMAÇÃO PENDENTE], nunca pergunta.
+- Fase 2: linhas "Prompt gerado:" são a base de ajustes e junções.
+
+### Testes
+- 14 pedidos executados pelo app; pytest segue com 1 passed.
+
+### Limitações aceitas
+- Prompt colado em chat novo: a Fase 1 pergunta de novo.
+- Acentos ausentes em algumas respostas da IA.
+- Ao juntar prompts, a IA pode pedir esclarecimento extra.
+- Prompt refeito a partir dos requisitos pode variar as sugestões.

@@ -88,3 +88,14 @@
 - Sem st.logo e sem troca de fonte: nada novo além do combinado
 - ola.gif fora da tela inicial; o arquivo pode ficar em assets/ sem uso
 - Perguntas da IA: avaliar na Etapa 5 (10 a 15 pedidos); se faltar, ajustar só o prompt
+
+## Iteração 5 - Testes
+- Testes manuais pelo app.py, sem arquivo de teste novo.
+- Ajustes feitos só no texto dos prompts, exceto 3 linhas no app.py.
+- Contexto enviado ao modelo: pedido, respostas, "Pergunta da IA:" e
+  "Prompt gerado:". O histórico exibido na tela não vai ao modelo.
+- Regra de contradição: resolvida pela resposta do usuário ao esclarecimento.
+- Regra de sugestão: "(sugestão)" em tudo que o usuário não informou;
+  informação pendente usa marcador, sem "(sugestão)".
+- Regra de formatação: campos em nova linha, uma etapa por linha.
+- Sugestões mantidas por decisão do usuário.
