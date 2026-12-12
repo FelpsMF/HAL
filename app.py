@@ -127,8 +127,13 @@ def _refinar(novas: list[str], id_framework: str, exibicao: str) -> None:
     st.session_state.update(mensagens=novas, analise=None, framework=None)
     if resposta.prompt:
         historico.append(("codigo", resposta.prompt))
+        st.session_state.mensagens = [*novas, f"Prompt gerado: {resposta.prompt}"]
+        st.session_state.framework = id_framework
     elif resposta.esclarecimento:
-        historico.append(("assistant", resposta.esclarecimento.mensagem))
+        mensagem = resposta.esclarecimento.mensagem
+        historico.append(("assistant", mensagem))
+    
+        st.session_state.mensagens = [*novas, f"Pergunta da IA: {mensagem}"]
         st.session_state.framework = id_framework
     st.rerun()
 
@@ -204,7 +209,10 @@ def _analisar(novas: list[str], texto: str) -> None:
         st.session_state.analise = resposta.analise
         _zerar_campos()
         if resposta.esclarecimento:
-            historico.append(("assistant", resposta.esclarecimento.mensagem))
+            mensagem = resposta.esclarecimento.mensagem
+            historico.append(("assistant", mensagem))
+
+            st.session_state.mensagens = [*novas, f"Pergunta da IA: {mensagem}"]
     st.rerun()
 
 
