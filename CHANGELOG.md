@@ -83,3 +83,11 @@
 - Acentos ausentes em algumas respostas da IA.
 - Ao juntar prompts, a IA pode pedir esclarecimento extra.
 - Prompt refeito a partir dos requisitos pode variar as sugestões.
+
+## Iteração 6 - Publicação
+
+- Deploy no Streamlit Community Cloud (branch main, arquivo app.py).
+- App publicado em https://halarchitect.streamlit.app/.
+- Versões fixadas no requirements.txt com pip freeze.
+- GEMINI_API_KEY cadastrada em Secrets da plataforma, fora do GitHub.
+- App testado online com sucesso.

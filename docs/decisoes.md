@@ -99,3 +99,14 @@
   informação pendente usa marcador, sem "(sugestão)".
 - Regra de formatação: campos em nova linha, uma etapa por linha.
 - Sugestões mantidas por decisão do usuário.
+
+## Iteração 6 - Publicação
+
+- Plataforma: Streamlit Community Cloud, por exigir a menor configuração.
+- Alternativa descartada por ora: Hugging Face Spaces (usar se o repouso incomodar).
+- Versões fixadas com pip freeze, para o deploy reproduzir o ambiente local.
+- Chave da API: segredo da plataforma (Secrets), nunca no GitHub.
+- Repouso: app sem acesso por 12 horas hiberna; reativa pelo botão da tela de repouso.
+- Não há plano pago para manter o app sempre ligado.
+- Link público: qualquer pessoa pode usar e consumir a cota do Gemini.
+- Histórico da barra lateral fica só na sessão e some ao recarregar a página.
